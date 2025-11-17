@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "carrental.frontendName" . }}
+  labels:
+    app: {{ include "carrental.frontendName" . }}
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "carrental.frontendName" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "carrental.frontendName" . }}
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image }}"
+          imagePullPolicy: Always
+          ports:
+            - containerPort: {{ .Values.frontend.containerPort }}

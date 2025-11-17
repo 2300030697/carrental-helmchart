@@ -1,0 +1,11 @@
+{{- define "carrental.frontendName" -}}
+{{ include "carrental.name" . }}-frontend
+{{- end }}
+
+{{- define "carrental.backendName" -}}
+{{ include "carrental.name" . }}-backend
+{{- end }}
+
+{{- define "carrental.name" -}}
+{{ .Chart.Name }}
+{{- end }}

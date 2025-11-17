@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "carrental.backendName" . }}
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "carrental.backendName" . }}
+  ports:
+    - protocol: TCP
+      port: {{ .Values.backend.servicePort }}
+      targetPort: {{ .Values.backend.containerPort }}
